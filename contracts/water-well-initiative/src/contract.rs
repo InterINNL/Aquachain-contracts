@@ -3,8 +3,6 @@ use crate::constants::{
 };
 use crate::enums::ProjectStatus;
 use crate::errors::ContractError;
-#[cfg(test)]
-use chrono::Utc;
 use cosmwasm_schema::cw_serde;
 use cw_storage_plus::Bound;
 #[cfg(test)]
@@ -12,6 +10,8 @@ use serde_json::json;
 use serde_json::{Value, to_string};
 use sha2::{Digest, Sha256};
 use std::collections::HashMap;
+#[cfg(test)]
+use std::sync::atomic::{AtomicU64, Ordering};
 use sylvia::contract;
 use sylvia::ctx::{ExecCtx, InstantiateCtx, QueryCtx};
 use sylvia::cw_std::{Addr, BankMsg, Coin, Order, Response, StdResult, Uint128};
@@ -408,11 +408,13 @@ impl WaterWellInitiativeContract {
     }
 }
 
-/// Returns a valid project JSON string with a dynamic timestamp in ISO 8601 format.
+/// Returns a valid project JSON string with a unique ISO 8601-style timestamp.
+#[cfg(test)]
+static VALID_JSON_SEQ: AtomicU64 = AtomicU64::new(0);
+
 #[cfg(test)]
 pub fn valid_json_str() -> String {
-    let now = Utc::now().to_rfc3339();
-
+    let seq = VALID_JSON_SEQ.fetch_add(1, Ordering::Relaxed);
     let value = json!({
         "name": "Clean Water for Village A",
         "location": "3.456, -76.532",
@@ -424,7 +426,7 @@ pub fn valid_json_str() -> String {
             ],
             "beneficiaries": 300,
             "timeline": "2025-07 to 2025-12",
-            "created_at": now
+            "created_at": format!("2025-07-01T00:00:00.{seq:09}Z")
         }
     });
 

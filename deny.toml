@@ -8,6 +8,12 @@ all-features = false
 yanked = "warn"
 # CosmWasm pulls unmaintained transitive crates (derivative, paste, …).
 unmaintained = "workspace"
+# CosmWasm 2.x/3.x still pin crypto-bigint 0.5 and curve25519-dalek 4.x.
+# No semver-compatible upgrade exists until CosmWasm moves those crates.
+ignore = [
+    { id = "RUSTSEC-2026-0387", reason = "crypto-bigint 0.5 is pinned by CosmWasm; patched versions are 0.7+" },
+    { id = "RUSTSEC-2026-0620", reason = "curve25519-dalek 4.x is pinned by CosmWasm; patched versions are 5.1+" },
+]
 
 [licenses]
 unused-allowed-license = "allow"
