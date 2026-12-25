@@ -1,0 +1,10 @@
+# cargo-audit configuration (run: `make audit`)
+# https://docs.rs/cargo-audit/latest/cargo_audit/config/index.html
+
+[advisories]
+# CosmWasm 2.x/3.x still pin crypto-bigint 0.5 and curve25519-dalek 4.x.
+# No semver-compatible upgrade exists until CosmWasm moves those crates.
+ignore = [
+    "RUSTSEC-2026-0387",
+    "RUSTSEC-2026-0620",
+]
