@@ -308,9 +308,9 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-schema"
-version = "2.3.6"
+version = "2.3.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c97655fc130bb833a69ace9f0f1cfbfce40ff78c187fe526e932891d7226210d"
+checksum = "42d86a6b1194a719663d9a798c3c99f7b8ff1d9b094bd38997c20143bf20fa84"
 dependencies = [
  "cosmwasm-schema-derive",
  "schemars 0.8.22",
@@ -321,9 +321,9 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-schema-derive"
-version = "2.3.6"
+version = "2.3.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d0aaf746ac0308ba5d4268ef7a9fd5de4c2d0853311450ec4187196cc6c43542"
+checksum = "5913c49d8402cfeb9ac95e5b460dd1d1a7edf8b280bda22b150564f106ef0fb2"
 dependencies = [
  "proc-macro2",
  "quote",
